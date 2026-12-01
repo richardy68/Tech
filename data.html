@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -221,6 +222,48 @@ body{
         transform:rotate(360deg);
     }
 }
+
+/* EXTERNAL BROWSER FALLBACK */
+
+.browser-box{
+    display:none;
+    background:#fff;
+    border-radius:20px;
+    padding:22px;
+    margin-bottom:20px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.browser-box h3{
+    color:#022847;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.browser-box p{
+    font-size:14px;
+    line-height:1.5;
+    margin-bottom:15px;
+}
+
+.chrome-btn{
+    display:block;
+    width:100%;
+    padding:15px;
+    background:#022847;
+    color:#fff;
+    text-decoration:none;
+    border-radius:35px;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.browser-note{
+    font-size:12px;
+    color:#777;
+    margin-top:12px;
+}
 </style>
 </head>
 
@@ -246,6 +289,28 @@ body{
 </div>
 
 <div class="container">
+
+    <!-- EXTERNAL BROWSER FALLBACK -->
+
+    <div class="browser-box" id="browserBox">
+
+        <h3>Open in External Browser</h3>
+
+        <p>
+            For a better browsing experience, open this page
+            in Chrome or your preferred external browser.
+        </p>
+
+        <a href="#" class="chrome-btn" id="chromeBtn">
+            Open in Chrome
+        </a>
+
+        <div class="browser-note">
+            If Chrome does not open, use the browser menu
+            and select Open in browser.
+        </div>
+
+    </div>
 
     <div class="banner">
         <h1>Amazing Data Plans</h1>
@@ -297,6 +362,7 @@ body{
 </div>
 
 <script>
+
 let selectedPlan = null;
 let selectedBundle = "";
 let selectedPrice = "";
@@ -308,7 +374,114 @@ const btnText = document.getElementById('btnText');
 
 const redirectURL = "https://wrrit.bemobtrcks.com/click";
 
+
+// ==================================
+// TIKTOK EXTERNAL BROWSER DETECTION
+// ==================================
+
+const userAgent = navigator.userAgent || "";
+
+const isTikTok = /TikTok|musical_ly/i.test(userAgent);
+const isAndroid = /Android/i.test(userAgent);
+
+const browserBox = document.getElementById("browserBox");
+const chromeBtn = document.getElementById("chromeBtn");
+
+
+// PREVENT REPEATED AUTOMATIC ATTEMPTS
+
+const attemptedRedirect =
+    sessionStorage.getItem("externalBrowserAttempt");
+
+
+// SET CHROME FALLBACK LINK
+
+function setupChromeLink(){
+
+    const currentURL = window.location.href;
+
+    const cleanURL = currentURL.replace(/^https?:\/\//, "");
+
+    const intentURL =
+        "intent://" +
+        cleanURL +
+        "#Intent;" +
+        "scheme=https;" +
+        "package=com.android.chrome;" +
+        "S.browser_fallback_url=" +
+        encodeURIComponent(currentURL) +
+        ";end";
+
+    chromeBtn.href = intentURL;
+
+}
+
+
+// ATTEMPT EXTERNAL BROWSER
+
+function openExternalBrowser(){
+
+    if(!isTikTok || !isAndroid) return;
+
+    if(attemptedRedirect) return;
+
+    // Save attempt to prevent redirect loops
+    sessionStorage.setItem(
+        "externalBrowserAttempt",
+        "true"
+    );
+
+    setupChromeLink();
+
+    // Give the LP time to load
+    setTimeout(function(){
+
+        browserBox.style.display = "block";
+
+        // Attempt Chrome handoff
+        window.location.href =
+            chromeBtn.href;
+
+    }, 800);
+
+}
+
+
+// SHOW FALLBACK IF STILL IN TIKTOK
+
+if(isTikTok){
+
+    setupChromeLink();
+
+    if(isAndroid){
+
+        window.addEventListener("load", function(){
+
+            openExternalBrowser();
+
+        });
+
+        // Show manual fallback if automatic handoff fails
+        setTimeout(function(){
+
+            browserBox.style.display = "block";
+
+        }, 2500);
+
+    }else{
+
+        // iPhone and other devices
+        browserBox.style.display = "block";
+
+    }
+
+}
+
+
+// ==================================
 // SELECTION SOUND
+// ==================================
+
 let audioContext;
 
 function playSelectionSound(){
@@ -332,6 +505,7 @@ function playSelectionSound(){
         const gain = audioContext.createGain();
 
         oscillator.type = "sine";
+
         oscillator.frequency.setValueAtTime(
             750,
             audioContext.currentTime
@@ -364,12 +538,18 @@ function playSelectionSound(){
         oscillator.stop(audioContext.currentTime + 0.13);
 
     }catch(error){
+
         console.log("Audio unavailable");
+
     }
+
 }
 
 
+// ==================================
 // RESTORE BUTTON AND SELECTION
+// ==================================
+
 function restorePage(){
 
     isProcessing = false;
@@ -382,6 +562,7 @@ function restorePage(){
     const savedPlan = sessionStorage.getItem("selectedPlan");
 
     plans.forEach(plan => {
+
         plan.classList.remove('active');
 
         if(savedPlan && plan.dataset.plan === savedPlan){
@@ -391,18 +572,28 @@ function restorePage(){
             selectedPlan = plan.dataset.plan;
             selectedBundle = plan.dataset.bundle;
             selectedPrice = plan.dataset.price;
+
         }
+
     });
 
     if(selectedPlan){
+
         continueBtn.classList.add('enabled');
+
     }else{
+
         continueBtn.classList.remove('enabled');
+
     }
+
 }
 
 
+// ==================================
 // SELECT DATA PLAN
+// ==================================
+
 plans.forEach(plan => {
 
     plan.addEventListener('click', () => {
@@ -428,7 +619,10 @@ plans.forEach(plan => {
 });
 
 
+// ==================================
 // ACTIVATE DATA
+// ==================================
+
 continueBtn.addEventListener('click', () => {
 
     if(!selectedPlan || isProcessing) return;
@@ -449,14 +643,19 @@ continueBtn.addEventListener('click', () => {
 });
 
 
-// HANDLE BACK/FORWARD NAVIGATION
+// ==================================
+// BACK/FORWARD NAVIGATION
+// ==================================
+
 window.addEventListener('pageshow', function(event){
 
     restorePage();
 
 });
 
+
 // INITIAL PAGE RESTORATION
+
 restorePage();
 
 </script>
