@@ -1,0 +1,17 @@
+<button onclick="playAdVoice()">Test Voice</button>
+
+<script>
+function playAdVoice() {
+    const message = new SpeechSynthesisUtterance(
+        "Buy cheap MTN data here now! It lasts for 30 days before it expires. Click the Shop Now button and get yours immediately!"
+    );
+
+    message.lang = "en-NG";
+    message.rate = 0.95;
+    message.pitch = 0.8;
+    message.volume = 1;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(message);
+}
+</script>
