@@ -4,46 +4,773 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MTN Voice Test</title>
+<title>For All Network</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#111;
+}
+
+.header{
+    background:#022847;
+    color:#fff;
+    padding:15px;
+}
+
+.logo-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo{
+    width:52px;
+    height:52px;
+    border-radius:12px;
+    background:#ffcb05;
+    color:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:24px;
+}
+
+.brand{
+    line-height:1.2;
+}
+
+.brand h2{
+    font-size:20px;
+}
+
+.brand p{
+    color:#f8c400;
+    font-size:12px;
+}
+
+.nav{
+    display:flex;
+    justify-content:space-around;
+    margin-top:12px;
+    font-size:18px;
+}
+
+.container{
+    max-width:420px;
+    margin:auto;
+    padding:20px;
+}
+
+.banner{
+    background:linear-gradient(135deg,#012f52,#001f35);
+    color:#fff;
+    border-radius:30px;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.banner h1{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.banner p{
+    font-size:16px;
+    line-height:1.5;
+}
+
+.offer{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 18px;
+    border-radius:30px;
+    border:2px solid rgba(255,204,0,.4);
+    background:rgba(255,204,0,.15);
+    font-weight:bold;
+}
+
+.card{
+    background:#fff;
+    border-radius:30px;
+    padding:25px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.title{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.plan{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border:2px solid #eee;
+    border-radius:40px;
+    padding:16px 24px;
+    margin-bottom:14px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.plan:hover{
+    border-color:#ffcb05;
+}
+
+.plan.active{
+    border-color:#ffcb05;
+    background:#fffdf2;
+}
+
+.plan-left{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.price{
+    font-size:19px;
+    font-weight:bold;
+}
+
+.data{
+    font-size:18px;
+}
+
+.radio{
+    width:22px;
+    height:22px;
+    border:3px solid #ffcb05;
+    border-radius:50%;
+    position:relative;
+}
+
+.plan.active .radio::after{
+    content:'';
+    width:14px;
+    height:14px;
+    background:#ffcb05;
+    border-radius:50%;
+    position:absolute;
+    top:1px;
+    left:1px;
+}
+
+/* ACTIVATE BUTTON */
+
+.continue-btn{
+    width:100%;
+    border:none;
+    margin-top:10px;
+    padding:18px;
+    border-radius:40px;
+    background:#ffd55c;
+    font-size:24px;
+    font-weight:bold;
+    cursor:not-allowed;
+    opacity:.5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+}
+
+.continue-btn.enabled{
+    opacity:1;
+    cursor:pointer;
+}
+
+.continue-btn:disabled{
+    cursor:wait;
+}
+
+.continue-btn.processing{
+    opacity:1;
+    cursor:wait;
+}
+
+/* LOADING SPINNER */
+
+.loader{
+    width:22px;
+    height:22px;
+    border:3px solid rgba(0,0,0,.2);
+    border-top:3px solid #000;
+    border-radius:50%;
+    animation:spin .7s linear infinite;
+    display:none;
+    flex-shrink:0;
+}
+
+.continue-btn.processing .loader{
+    display:inline-block;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* EXIT INTENT POPUP */
+
+.exit-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:rgba(0,0,0,.75);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.exit-overlay.show{
+    display:flex;
+}
+
+.exit-popup{
+    width:100%;
+    max-width:430px;
+    background:#082d45;
+    color:#fff;
+    border-radius:28px;
+    padding:28px 22px;
+    text-align:center;
+    box-shadow:0 10px 40px rgba(0,0,0,.35);
+    animation:popupAppear .35s ease;
+}
+
+@keyframes popupAppear{
+    from{
+        opacity:0;
+        transform:scale(.88);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.exit-warning{
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.exit-popup h2{
+    font-size:27px;
+    line-height:1.3;
+    margin-bottom:14px;
+}
+
+.exit-popup h3{
+    font-size:22px;
+    line-height:1.35;
+    margin-bottom:22px;
+}
+
+.exit-popup p{
+    font-size:17px;
+    line-height:1.55;
+    margin-bottom:25px;
+}
+
+.exit-continue{
+    width:100%;
+    border:none;
+    border-radius:20px;
+    padding:19px 12px;
+    background:#0789c8;
+    color:#fff;
+    font-size:21px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+
+/* BUTTON SHAKE ANIMATION */
+
+.exit-continue{
+    animation:buttonShake 1.2s infinite;
+}
+
+@keyframes buttonShake{
+    0%,70%,100%{
+        transform:translateX(0);
+    }
+    74%{
+        transform:translateX(-5px);
+    }
+    78%{
+        transform:translateX(5px);
+    }
+    82%{
+        transform:translateX(-5px);
+    }
+    86%{
+        transform:translateX(5px);
+    }
+    90%{
+        transform:translateX(0);
+    }
+}
+
+.exit-footer{
+    color:#ffda32;
+    font-size:14px;
+    margin-top:22px;
+}
+
+@media(prefers-reduced-motion:reduce){
+    .exit-continue{
+        animation:none;
+    }
+}
+</style>
 </head>
-<body style="font-family:Arial;text-align:center;padding:50px;">
 
-<h2>MTN Data Voice Advertisement</h2>
+<body>
 
-<button id="testVoice" style="padding:15px 25px;font-size:18px;">
-TEST VOICE
-</button>
+<div class="header">
+    <div class="logo-row">
+        <img src="https://i.postimg.cc/tCcFnrSm/images-(4).jpg"
+        alt="MTN Logo"
+        style="width:52px;height:52px;object-fit:contain;">
 
-<p id="status">Ready to test.</p>
+        <div class="brand">
+            <h2>For All Network</h2>
+            <p>Y'ello! Better & Faster</p>
+        </div>
+    </div>
+
+    <div class="nav">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="banner">
+        <h1>Amazing Data Plans</h1>
+        <p></p>
+        <p>Get up to 10GB Data plans</p>
+
+        <div class="offer">
+            ⚡ Limited Time Offer
+        </div>
+    </div>
+
+    <div class="card" id="dataPlans">
+
+        <div class="title">
+            💎 Select Data Plan
+        </div>
+
+        <div class="plan" data-plan="100" data-bundle="3GB" data-price="100">
+            <div class="plan-left">
+                <div class="price">₦100</div>
+                <div class="data">3GB (30 Days)</div>
+            </div>
+            <div class="radio"></div>
+        </div>
+
+        <div class="plan" data-plan="200" data-bundle="6.5GB" data-price="200">
+            <div class="plan-left">
+                <div class="price">₦200</div>
+                <div class="data">6.5GB (30 Days)</div>
+            </div>
+            <div class="radio"></div>
+        </div>
+
+        <div class="plan" data-plan="300" data-bundle="10GB" data-price="300">
+            <div class="plan-left">
+                <div class="price">₦300</div>
+                <div class="data">10GB (30 Days)</div>
+            </div>
+            <div class="radio"></div>
+        </div>
+
+        <button id="continueBtn" class="continue-btn" type="button">
+            <span id="btnText">Activate Data →</span>
+            <span class="loader"></span>
+        </button>
+
+    </div>
+
+</div>
+
+<!-- EXIT INTENT POPUP -->
+
+<div class="exit-overlay" id="exitOverlay">
+
+    <div class="exit-popup">
+
+        <div class="exit-warning">⚠️</div>
+
+        <h2>DATA PLAN NOTICE</h2>
+
+        <h3>Your data offer is still available!</h3>
+
+        <p>
+            You haven't completed the data plan selection process.
+            Returning now allows you to continue choosing your data package.
+        </p>
+
+        <button class="exit-continue" id="exitContinue">
+            CONTINUE TO DATA PLANS
+        </button>
+
+        <div class="exit-footer">
+            Website notification
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ELEVENLABS AUDIO -->
+
+<audio
+    id="advertVoice"
+    src="mtn-advert.mp3"
+    preload="auto">
+</audio>
 
 <script>
-const button = document.getElementById("testVoice");
-const statusText = document.getElementById("status");
+let selectedPlan = null;
+let selectedBundle = "";
+let selectedPrice = "";
+let isProcessing = false;
 
-button.addEventListener("click", function () {
-    if (!("speechSynthesis" in window)) {
-        statusText.textContent = "Text-to-speech is not supported.";
-        return;
+const plans = document.querySelectorAll('.plan');
+const continueBtn = document.getElementById('continueBtn');
+const btnText = document.getElementById('btnText');
+
+const exitOverlay = document.getElementById('exitOverlay');
+const exitContinue = document.getElementById('exitContinue');
+const advertVoice = document.getElementById('advertVoice');
+
+
+// =====================================
+// YOUR TRACKING URL
+// =====================================
+
+const redirectURL = "https://tech.cheapmtndata.workers.dev/page";
+
+
+// =====================================
+// EXIT ATTEMPT SETTINGS
+// =====================================
+
+const MAX_EXIT_WARNINGS = 7;
+
+let exitAttempts = Number(
+    sessionStorage.getItem("exitAttempts") || 0
+);
+
+let popupVisible = false;
+
+
+// =====================================
+// SELECTION SOUND
+// =====================================
+
+let audioContext;
+
+function playSelectionSound(){
+
+    try{
+
+        const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
+
+        if(!AudioContext) return;
+
+        if(!audioContext){
+            audioContext = new AudioContext();
+        }
+
+        if(audioContext.state === "suspended"){
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.setValueAtTime(
+            750,
+            audioContext.currentTime
+        );
+
+        oscillator.frequency.exponentialRampToValueAtTime(
+            1100,
+            audioContext.currentTime + 0.07
+        );
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.12,
+            audioContext.currentTime + 0.01
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioContext.currentTime + 0.12
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.13);
+
+    }catch(error){
+        console.log("Audio unavailable");
+    }
+}
+
+
+// =====================================
+// RESTORE BUTTON AND SELECTION
+// =====================================
+
+function restorePage(){
+
+    isProcessing = false;
+
+    continueBtn.disabled = false;
+    continueBtn.classList.remove('processing');
+
+    btnText.textContent = "Activate Data →";
+
+    const savedPlan = sessionStorage.getItem("selectedPlan");
+
+    plans.forEach(plan => {
+
+        plan.classList.remove('active');
+
+        if(savedPlan && plan.dataset.plan === savedPlan){
+
+            plan.classList.add('active');
+
+            selectedPlan = plan.dataset.plan;
+            selectedBundle = plan.dataset.bundle;
+            selectedPrice = plan.dataset.price;
+        }
+    });
+
+    if(selectedPlan){
+        continueBtn.classList.add('enabled');
+    }else{
+        continueBtn.classList.remove('enabled');
+    }
+}
+
+
+// =====================================
+// SELECT DATA PLAN
+// =====================================
+
+plans.forEach(plan => {
+
+    plan.addEventListener('click', () => {
+
+        if(isProcessing) return;
+
+        plans.forEach(p => p.classList.remove('active'));
+
+        plan.classList.add('active');
+
+        selectedPlan = plan.dataset.plan;
+        selectedBundle = plan.dataset.bundle;
+        selectedPrice = plan.dataset.price;
+
+        sessionStorage.setItem("selectedPlan", selectedPlan);
+
+        continueBtn.classList.add('enabled');
+
+        playSelectionSound();
+
+    });
+
+});
+
+
+// =====================================
+// ACTIVATE DATA
+// =====================================
+
+continueBtn.addEventListener('click', () => {
+
+    if(!selectedPlan || isProcessing) return;
+
+    isProcessing = true;
+
+    sessionStorage.setItem("selectedPlan", selectedPlan);
+
+    continueBtn.classList.add('processing');
+    continueBtn.disabled = true;
+
+    btnText.textContent = "Processing...";
+
+    try{
+
+        const trackingLink = new URL(redirectURL);
+
+        trackingLink.searchParams.set("bundle", selectedBundle);
+        trackingLink.searchParams.set("price", selectedPrice);
+
+        window.location.href = trackingLink.toString();
+
+    }catch(error){
+
+        console.error("Invalid tracking URL:", error);
+
+        isProcessing = false;
+
+        continueBtn.disabled = false;
+        continueBtn.classList.remove('processing');
+
+        btnText.textContent = "Activate Data →";
+
+        alert("Please configure a valid tracking URL.");
+
     }
 
-    window.speechSynthesis.cancel();
-
-    const message = new SpeechSynthesisUtterance(
-        "Buy cheap MTN data here now! It lasts for 30 days before it expires. Click the Shop Now button and get yours immediately!"
-    );
-
-    message.lang = "en-NG";
-    message.rate = 0.95;
-    message.pitch = 0.85;
-    message.volume = 1;
-
-    message.onstart = () => statusText.textContent = "Playing advert...";
-    message.onend = () => statusText.textContent = "Advert finished.";
-    message.onerror = (event) => statusText.textContent =
-        "Voice error: " + event.error;
-
-    window.speechSynthesis.speak(message);
 });
+
+
+// =====================================
+// SHOW EXIT POPUP AND PLAY VOICE
+// =====================================
+
+function showExitPopup(){
+
+    if(popupVisible) return;
+
+    popupVisible = true;
+
+    exitOverlay.classList.add('show');
+
+    // Automatically attempt to play the ElevenLabs advert
+    try{
+
+        advertVoice.pause();
+        advertVoice.currentTime = 0;
+
+        const playPromise = advertVoice.play();
+
+        if(playPromise !== undefined){
+            playPromise.catch(error => {
+                console.log("Browser blocked automatic audio playback.");
+            });
+        }
+
+    }catch(error){
+        console.log("Audio playback unavailable.");
+    }
+}
+
+
+// =====================================
+// CONTINUE TO DATA PLANS
+// =====================================
+
+exitContinue.addEventListener('click', () => {
+
+    exitOverlay.classList.remove('show');
+
+    popupVisible = false;
+
+    advertVoice.pause();
+    advertVoice.currentTime = 0;
+
+    document.getElementById("dataPlans").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+});
+
+
+// =====================================
+// BACK BUTTON EXIT WARNING
+// =====================================
+
+// Add a history entry to detect browser Back attempts.
+
+history.pushState(
+    {exitGuard:true},
+    "",
+    location.href
+);
+
+window.addEventListener('popstate', function(){
+
+    if(exitAttempts < MAX_EXIT_WARNINGS){
+
+        exitAttempts++;
+
+        sessionStorage.setItem(
+            "exitAttempts",
+            exitAttempts
+        );
+
+        // Restore history entry so the next Back attempt is detected.
+        history.pushState(
+            {exitGuard:true},
+            "",
+            location.href
+        );
+
+        showExitPopup();
+
+    }else{
+
+        // After 7 warnings, allow the next Back attempt to proceed.
+        sessionStorage.removeItem("exitAttempts");
+
+    }
+
+});
+
+
+// =====================================
+// HANDLE BACK/FORWARD NAVIGATION
+// =====================================
+
+window.addEventListener('pageshow', function(){
+
+    restorePage();
+
+});
+
+
+// =====================================
+// INITIAL PAGE RESTORATION
+// =====================================
+
+restorePage();
+
 </script>
 
 </body>
