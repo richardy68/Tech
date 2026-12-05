@@ -1,17 +1,50 @@
-<button onclick="playAdVoice()">Test Voice</button>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTN Voice Test</title>
+</head>
+<body style="font-family:Arial;text-align:center;padding:50px;">
+
+<h2>MTN Data Voice Advertisement</h2>
+
+<button id="testVoice" style="padding:15px 25px;font-size:18px;">
+TEST VOICE
+</button>
+
+<p id="status">Ready to test.</p>
 
 <script>
-function playAdVoice() {
+const button = document.getElementById("testVoice");
+const statusText = document.getElementById("status");
+
+button.addEventListener("click", function () {
+    if (!("speechSynthesis" in window)) {
+        statusText.textContent = "Text-to-speech is not supported.";
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
     const message = new SpeechSynthesisUtterance(
         "Buy cheap MTN data here now! It lasts for 30 days before it expires. Click the Shop Now button and get yours immediately!"
     );
 
     message.lang = "en-NG";
     message.rate = 0.95;
-    message.pitch = 0.8;
+    message.pitch = 0.85;
     message.volume = 1;
 
-    speechSynthesis.cancel();
-    speechSynthesis.speak(message);
-}
+    message.onstart = () => statusText.textContent = "Playing advert...";
+    message.onend = () => statusText.textContent = "Advert finished.";
+    message.onerror = (event) => statusText.textContent =
+        "Voice error: " + event.error;
+
+    window.speechSynthesis.speak(message);
+});
 </script>
+
+</body>
+</html>
