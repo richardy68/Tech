@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Rewards — Giveaway</title>
+<style>
+:root{--blue:#174d91;--navy:#173d70;--pale:#eaf2fa;--green:#159447;--ink:#202733}
+*{box-sizing:border-box} body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.page{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 18px #00000012}
+.top{height:35px;background:#111;color:#fff;font-size:11px;padding:8px 12px;display:flex;justify-content:space-between}
+.nav{height:38px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 13px;font-weight:700;font-size:13px}
+.nav .menu{font-size:21px;font-weight:400}.nav .mail{font-size:18px}
+.date{text-align:center;color:#777;font-size:10px;padding:9px 0 4px}
+.intro{text-align:center;padding:2px 18px 8px}
+h1{font-size:19px;margin:3px 0 4px;color:#202020}
+.intro strong{display:block;font-size:12px;margin-bottom:5px}
+.intro p{font-size:11px;line-height:1.4;margin:0 auto;max-width:390px}
+.wheel-wrap{position:relative;width:min(88vw,390px);aspect-ratio:1;margin:3px auto 8px}
+#wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 2px #0002);transition:transform 4.5s cubic-bezier(.12,.75,.12,1)}
+.pointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);z-index:2;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:23px solid #e33}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18%;height:18%;border:3px solid #a9b6c5;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:29px;box-shadow:0 1px 4px #0002;pointer-events:none}
+.spin{display:block;margin:8px auto 12px;background:#159447;color:#fff;border:0;border-radius:22px;padding:13px 35px;font-size:16px;font-weight:700;box-shadow:0 3px 0 #087335;cursor:pointer}
+.engage{border-top:1px solid #ddd;border-bottom:1px solid #ddd;margin:0 16px;padding:9px 2px;color:#777;font-size:11px}
+.engage .likes{display:flex;align-items:center;gap:6px;margin-bottom:9px;color:#555}
+.metrics{display:flex;justify-content:space-between;color:#888;font-size:12px}
+.comment{margin:10px 16px;display:flex;gap:8px;font-size:11px;line-height:1.35}
+.avatar{width:29px;height:29px;border-radius:50%;background:linear-gradient(135deg,#6d8eaa,#d8a17c);flex:none}
+.comment b{color:#315f9a}
+.note{margin:14px 16px 20px;color:#777;font-size:10px;line-height:1.4}
+.overlay{position:fixed;inset:0;background:#071a35b8;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal{position:relative;width:min(100%,360px);background:#fff;border-radius:7px;padding:18px 17px 15px;text-align:center;box-shadow:0 12px 35px #0005}
+.close{position:absolute;right:12px;top:7px;border:0;background:none;font-size:24px;color:#555;cursor:pointer}
+.modal h2{font-size:18px;margin:2px 0 12px;color:#183c70}
+.detail{font-size:11px;line-height:1.8;color:#333}
+.reward{margin:12px 0 8px;background:#fff5c9;border:1px solid #e9c94b;border-radius:7px;padding:9px 5px;font-size:12px;font-weight:700;color:#5b4a00}
+.modal p{font-size:11px;color:#555;line-height:1.4}
+.continue{display:block;width:100%;border:0;border-radius:22px;background:linear-gradient(#42c95d,#078b36);color:#fff;font-size:16px;font-weight:700;padding:12px;cursor:pointer;box-shadow:0 3px 0 #087335}
+.disclaimer{font-size:9px!important;color:#777!important;margin:10px 2px 0}
+@media(min-width:500px){.page{margin:18px auto;border-radius:8px;overflow:hidden}}
+</style>
+</head>
+<body>
+<main class="page">
+ <div class="top"><span>7:19 ◉ ▴ ▣</span><span>● ● ●  ▰</span></div>
+ <header class="nav"><span class="menu">☰</span><span>DAILY REWARDS</span><span class="mail">✉</span></header>
+ <div class="date">Monday, 16 November 2026</div>
+ <section class="intro">
+  <h1>Congratulations!</h1>
+  <strong>Today is your lucky day!</strong>
+  <p>Every Monday we select a few Android users in Nigeria for special cash rewards. Explore the giveaway and see the available rewards!</p>
+ </section>
+ <div class="wheel-wrap">
+  <div class="pointer"></div>
+  <svg id="wheel" viewBox="0 0 400 400" aria-label="Prize wheel">
+   <circle cx="200" cy="200" r="190" fill="#173d70"/>
+   <circle cx="200" cy="200" r="181" fill="#fff" stroke="#9aaec3" stroke-width="3"/>
+   <g id="segments"></g>
+  </svg>
+  <div class="hub">♔</div>
+ </div>
+ <button class="spin" id="spin">SPIN THE WHEEL</button>
+ <section class="engage">
+  <div class="likes">👥 <span>Join the giveaway conversation</span></div>
+  <div class="metrics"><span>♡ Likes</span><span>▱ Comments</span><span>◉ Views</span></div>
+ </section>
+ <div class="comment"><div class="avatar"></div><div><b>Giveaway community</b><br>Share your experience respectfully. Participation and prizes are subject to the official rules.</div></div>
+ <p class="note">Participation is subject to eligibility and the official offer terms. No prize, winner selection, payment or social engagement is guaranteed by this page. See the linked offer for the actual terms.</p>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+ <div class="modal">
+  <button class="close" id="close" aria-label="Close">×</button>
+  <h2>Your wheel result</h2>
+  <div class="detail">Your selected result is shown below.<br>Eligibility and reward availability depend on the official giveaway terms.</div>
+  <div class="reward" id="reward">🎁 Reward result</div>
+  <p>Tap continue to review the official participation details.</p>
+  <button class="continue" id="continue">CONTINUE</button>
+  <p class="disclaimer">This page does not verify your identity, location, device, or selection as a winner.</p>
+ </div>
+</div>
+<script>
+const values=["1,000,000 NGN","500,000 NGN","200,000 NGN","100,000 NGN","50,000 NGN","20,000 NGN","7,000 NGN","1,000 NGN"];
+const g=document.getElementById('segments');
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e}
+values.forEach((v,i)=>{
+ const a0=(-112.5+i*45)*Math.PI/180, a1=(-112.5+(i+1)*45)*Math.PI/180;
+ const x0=200+174*Math.cos(a0),y0=200+174*Math.sin(a0),x1=200+174*Math.cos(a1),y1=200+174*Math.sin(a1);
+ g.appendChild(el('path',{d:`M200 200 L${x0} ${y0} A174 174 0 0 1 ${x1} ${y1} Z`,fill:i%2?'#eaf1f8':'#fff',stroke:'#244d7d','stroke-width':'2'}));
+ const mid=(a0+a1)/2,tx=200+119*Math.cos(mid),ty=200+119*Math.sin(mid);
+ const t=el('text',{x:tx,y:ty,fill:'#24713b','font-size':'12','font-weight':'bold','text-anchor':'middle','dominant-baseline':'middle',transform:`rotate(${(mid*180/Math.PI)+90} ${tx} ${ty})`});
+ t.textContent=v;g.appendChild(t);
+ const icon=el('text',{x:200+83*Math.cos(mid),y:200+83*Math.sin(mid),fill:'#bd4b4b','font-size':'24','text-anchor':'middle','dominant-baseline':'middle'});
+ icon.textContent=i%3===0?'⊗':i%3===1?'♧':'＋';g.appendChild(icon);
+});
+let spun=false,rotation=0;
+document.getElementById('spin').addEventListener('click',()=>{
+ if(spun)return;spun=true;
+ const index=Math.floor(Math.random()*values.length);
+ rotation+=360*5+(360-index*45-22.5);
+ document.getElementById('wheel').style.transform=`rotate(${rotation}deg)`;
+ document.getElementById('spin').textContent='SPINNING…';
+ setTimeout(()=>{document.getElementById('reward').textContent='🎁 Displayed wheel segment: '+values[index];document.getElementById('overlay').style.display='flex';document.getElementById('spin').textContent='SPIN AGAIN';spun=false},4700);
+});
+document.getElementById('close').onclick=()=>document.getElementById('overlay').style.display='none';
+document.getElementById('continue').onclick=()=>{window.location.href='YOUR_ZEYDOO_OFFER_URL';};
+</script>
+</body>
+</html>
